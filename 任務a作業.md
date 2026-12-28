@@ -9,7 +9,7 @@
 | 重複幾組 | 每種情況各 1,000 組 |
 | 亂數種子 | 20260929 |
 | 工具 | Python（numpy、matplotlib），程式由 AI（Claude）協助撰寫 |
-| 我在哪裡執行 | （請填：例如 Google Colab） |
+| 我在哪裡執行 | Google Colab|
 
 ## 如何重做
 
