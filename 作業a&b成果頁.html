@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 輔助學習實驗成果</title>
+<style>
+body{margin:0 auto;max-width:760px;padding:32px 20px 64px;background:#fbfbf7;color:#1b2340;font:17px/1.8 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+h1{font-size:1.9rem;line-height:1.3;margin:0 0 8px}
+h2{font-size:1.4rem;margin:44px 0 12px}
+h3{font-size:1.1rem;color:#a8481f;margin:32px 0 8px}
+h4{font-size:1rem;margin:20px 0 2px}
+p{margin:0 0 12px}
+hr{border:0;border-top:3px solid #c4663a;margin:20px 0 0}
+.scroll{overflow-x:auto;margin-bottom:16px}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid #dcdccf;padding:8px 12px;text-align:left}
+.num th,.num td{white-space:nowrap}
+img{display:block;width:100%;height:auto;border:1px solid #dcdccf;border-radius:8px}
+a{color:#a8481f}
+li{overflow-wrap:anywhere}
+blockquote{margin:0 0 12px;padding:4px 16px;border-left:3px solid #c4663a;background:#f4f3ea}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<h1>AI 輔助學習實驗成果</h1>
+<p>公行一｜邱暐晴</p>
+<hr>
+
+<h2>實驗說明</h2>
+<p>本頁整理我完成的任務 A（以 AI 模擬中央極限定理）與任務 B（以 JASP 核對 AI 的問卷分析），以及相關的圖表、資料、程式碼與 AI 對話紀錄。</p>
+
+<h2>任務 A｜用 AI 模擬中央極限定理</h2>
+
+<h3>模擬設定</h3>
+<div class="scroll"><table>
+<tr><th>母體</th><td>一顆公平骰子（點數 1–6，機率各 1/6）</td></tr>
+<tr><th>每組擲幾次</th><td>1 次（對照）、5 次、30 次</td></tr>
+<tr><th>重複組數</th><td>各 1,000 組</td></tr>
+<tr><th>工具與亂數種子</th><td>Python（NumPy、Matplotlib），seed = 20260929</td></tr>
+<tr><th>執行的地方</th><td>Google Colab</td></tr>
+</table></div>
+
+<h3>圖表</h3>
+<a href="clt_histograms.png"><img src="clt_histograms.png" alt="每組擲 1 次、5 次、30 次的平均點數直方圖，三張中心都在 3.5 附近，次數愈多愈集中"></a>
+
+<h3>模擬結果</h3>
+<div class="scroll"><table class="num">
+<tr><th>每組次數</th><th>平均</th><th>標準差</th><th>理論標準差</th><th>最小</th><th>最大</th></tr>
+<tr><td>1</td><td>3.480</td><td>1.715</td><td>1.708</td><td>1.000</td><td>6.000</td></tr>
+<tr><td>5</td><td>3.459</td><td>0.754</td><td>0.764</td><td>1.400</td><td>5.800</td></tr>
+<tr><td>30</td><td>3.496</td><td>0.299</td><td>0.312</td><td>2.467</td><td>4.700</td></tr>
+</table></div>
+
+<h3>我的解讀</h3>
+<h4>1. 中心在哪裡？</h4>
+<p>三張圖的中心都在 3.5 附近。我覺得合理，因為骰子 1 到 6 點的平均是 3.5。每組次數變多時，中心沒有明顯移動。</p>
+<h4>2. 哪一張最集中？</h4>
+<p>每組擲 30 次的最集中，標準差是 0.3，而擲 1 次的是 1.72。我想原因是擲得多時大數和小數會互相抵銷，所以會往中間集中。</p>
+<h4>3. 形狀有什麼變化？</h4>
+<p>擲 1 次的圖看起來很平坦；擲 5 次變成往中間集中；擲 30 次則呈現常態分布的樣子。讓我意外的是，骰子本身的分配明明是很平均的，平均數的分配卻有集中的樣子。</p>
+<h4>4. 每一筆觀察值代表什麼？</h4>
+<p>以擲 30 次的圖為例，一筆觀察值是「一組 30 次」抽樣的平均數，不是一次的結果。</p>
+
+<h2>任務 B｜用 JASP 核對 AI 的問卷分析</h2>
+<p><strong>會懷疑 AI 的人，是不是也比較會去查證？</strong></p>
+
+<!--R-->
+<h3>一、研究問題</h3>
+<p>我平常會用 AI 解決課業上的問題，也遇過它答錯。當時我看到答案覺得怪怪的，去查其他工具後，才發現真的有錯。因為自己有使用 AI 的習慣，我想知道其他人是不是也會懷疑 AI、也會去查證，所以把研究問題訂為：會懷疑 AI 產出正確性的人，是不是也比較會去查證 AI 的回答？</p>
+<p>我原本就猜測兩者有關，因為我身邊的人大多是懷疑之後就會去查，我是以身邊的人作為參考。我預期懷疑者的查證比例大約是六成。</p>
+<ul>
+<li>H₀：懷疑 AI 的正確性與查證 AI 的回答無關。</li>
+<li>H₁：懷疑 AI 的正確性與查證 AI 的回答有關。</li>
+</ul>
+
+<h3>二、資料與方法</h3>
+<p>資料來自課程提供的「一般民眾對 AI 的認知與態度」問卷，共 650 人，我使用的兩題都沒有遺漏值：</p>
+<ul>
+<li>q0031_0007：「我會懷疑 AI 產出或答案的正確性」</li>
+<li>q0031_0009：「我會透過其他來源或工具驗證 AI 的產出或回答」</li>
+</ul>
+<p>兩題的選項都是 1 非常不同意、2 不同意、3 同意、4 非常同意。我把 1 和 2 合併為「不同意」，3 和 4 合併為「同意」，這樣比較容易比較同意與不同意的人。以下把懷疑題同意的人稱為「懷疑者」，不同意的人稱為「不懷疑者」。</p>
+<p>我選擇卡方獨立性檢定，因為合併後的兩個變項都是類別變項，適合用它判斷兩者是否有關聯。相較之下，t 檢定主要用來比較兩組的平均數差異，而這次研究並不是要比較平均數，所以卡方檢定比較合適。我也檢查了期望次數，最小的一格是 13.7，大於 5，符合使用條件。</p>
+<p>分析時，我先用 JASP 的頻次分析做出列聯表和卡方檢定，再把資料匯出到自己的電腦，用 Excel 從原始欄位重新編碼並計算一次。過程中遇到的主要問題是我對 Excel 的操作和公式不太熟悉，因為要先把四個選項重新編碼成兩個類別，才能做交叉分析。所以我請 AI 提供公式，再放到自己的電腦執行，最後確認計算結果和 JASP 一致。</p>
+
+<h3>三、分析結果</h3>
+<h4>表 1　懷疑與查證的列聯表</h4>
+<div class="scroll"><table class="num">
+<tr><th></th><th>會查證</th><th>不會查證</th><th>合計</th><th>查證比例</th></tr>
+<tr><th>懷疑者</th><td>502</td><td>71</td><td>573</td><td>87.6%</td></tr>
+<tr><th>不懷疑者</th><td>32</td><td>45</td><td>77</td><td>41.6%</td></tr>
+<tr><th>合計</th><td>534</td><td>116</td><td>650</td><td>82.2%</td></tr>
+</table></div>
+<h4>表 2　JASP 與 Excel 結果對照</h4>
+<div class="scroll"><table class="num">
+<tr><th>項目</th><th>JASP</th><th>Excel</th><th>是否一致</th></tr>
+<tr><td>有效樣本數</td><td>650</td><td>650</td><td>一致</td></tr>
+<tr><td>懷疑且查證</td><td>502</td><td>502</td><td>一致</td></tr>
+<tr><td>懷疑但未查證</td><td>71</td><td>71</td><td>一致</td></tr>
+<tr><td>不懷疑但查證</td><td>32</td><td>32</td><td>一致</td></tr>
+<tr><td>不懷疑也未查證</td><td>45</td><td>45</td><td>一致</td></tr>
+<tr><td>卡方值（自由度 1）</td><td>98.182</td><td>98.182</td><td>一致</td></tr>
+<tr><td>p 值</td><td>&lt; .001</td><td>&lt; .001</td><td>一致</td></tr>
+<tr><td>Cramer's V</td><td>0.389</td><td>0.389</td><td>一致</td></tr>
+</table></div>
+<p>懷疑者有 87.6% 會查證，不懷疑者則是 41.6%，兩者相差 46 個百分點。卡方檢定的結果為 χ²(1, N = 650) = 98.18，p &lt; .001，Cramer's V = 0.39，因此拒絕 H₀，懷疑與查證之間有顯著關聯。兩種工具都沒有使用連續校正，算出來的結果一致。</p>
+<p>懷疑者的查證比例比我預期的六成高了很多。另外讓我蠻意外的是，不懷疑的人也有 41.6% 會查證，我原本以為不懷疑就不會再去查。我認為查證不只和對 AI 的信任程度有關，也可能和個人的使用習慣、對資訊正確性的重視程度有關。例如有些人習慣在接收資訊後再次確認，並不是因為不相信 AI，而是希望確保資訊沒有錯誤。如果內容涉及課業、重要決策或專業知識，即使原本不懷疑，也可能為了避免錯誤而再查一次。因此，查證不一定完全來自懷疑，也可能是一種主動確認資訊的習慣。</p>
+<h4>檢查 AI 的解讀</h4>
+<p>我把彙整後的結果交給 AI 解讀，它的說明是：</p>
+<blockquote>懷疑 AI 正確性與查證 AI 回答有顯著關聯，χ²(1, N = 650) = 98.18，p &lt; .001，Cramer's V = 0.39，約為中等強度。懷疑者有 87.6% 會查證，不懷疑者為 41.6%，相差 46 個百分點。這是關聯，不能證明懷疑造成查證。</blockquote>
+<p>為了避免只依賴 AI 的解釋，我用 JASP 和 Excel 交叉確認。我先核對列聯表中的人數與百分比，確認懷疑者有 87.6%、不懷疑者有 41.6% 會查證；接著核對卡方值是否為 98.18、自由度是否為 1、p 值是否小於 .001；最後確認 Cramer's V 為 0.39，代表兩個變項有一定程度的關聯。這些數字都和兩種工具的結果相符，所以我採用它們作為報告的分析結果。</p>
+
+<h3>四、討論與限制</h3>
+<p>有 71 人會懷疑 AI，卻沒有去查證。我認為可能是因為不知道要如何查證，也可能是懶得做這個動作，或是覺得就算有錯誤也沒什麼影響。</p>
+<p>這個結果只能說明兩者相關，不能說懷疑造成查證。我們無法判斷究竟是因為懷疑才去查證，還是因為查證過，所以更容易對 AI 產生懷疑，也沒辦法排除其他因素同時影響這兩個變項，例如作答當時的心理狀態或問卷的提問方式。</p>
+<p>另外，受訪者的回答不一定都是真實的，有些人可能為了符合期待，填的不是心裡真正的想法。把四個選項合併成兩類，也少了程度上的資訊，因為每個人認同的程度並不一樣。</p>
+<p>在代表性方面，650 人的樣本可以減少隨機誤差，但不能只看樣本數就判斷問卷有沒有代表性。還需要知道問卷是如何發放的、受訪者是如何被選出來的、是否採取隨機抽樣，以及年齡、性別、教育程度、居住地區等背景，是否和想研究的整體民眾相近。如果樣本主要集中在年輕族群或學生，即使人數很多，也不一定能代表所有民眾。</p>
+<p>這份資料還有一些無法回答的問題，例如受訪者查證的原因、頻率，以及通常使用哪些工具或資訊來源。如果有機會重新研究，我會增加這些題目，也會詢問對 AI 的信任程度，並盡量保留原本四點量表的選項，避免過度簡化受訪者的態度。我也會更注意抽樣方式，讓不同年齡和背景的受訪者都有適當的比例。</p>
+<p>整體來說，在這份資料中，會懷疑 AI 的人確實比較會去查證，結果和我原本猜測的一樣。不過這是兩者的關聯，不是因果關係，也還不能直接推論到所有民眾。</p>
+<!--/R-->
+
+<h3>重算使用的 Excel 公式</h3>
+<p>BA 欄為 q0031_0007，BB 欄為 q0031_0009，BC、BD 欄為重新編碼後的結果。問卷資料只限課程使用，因此本頁不提供資料檔。</p>
+<div class="scroll"><table>
+<tr><th>用途</th><th>公式</th></tr>
+<tr><td>重新編碼（BC2，BD2 改用 BB2）</td><td><code>=IF(OR(BA2=3,BA2=4),"agree",IF(OR(BA2=1,BA2=2),"disagree",""))</code></td></tr>
+<tr><td>各格人數（以 BF2 為例）</td><td><code>=COUNTIFS(BC:BC,"agree",BD:BD,"agree")</code></td></tr>
+<tr><td>期望次數（以 BF7 為例）</td><td><code>=BH2*BF4/BH4</code></td></tr>
+<tr><td>卡方值（BF10）</td><td><code>=(BF2-BF7)^2/BF7+(BG2-BG7)^2/BG7+(BF3-BF8)^2/BF8+(BG3-BG8)^2/BG8</code></td></tr>
+<tr><td>p 值</td><td><code>=CHIDIST(BF10,1)</code></td></tr>
+<tr><td>Cramer's V</td><td><code>=SQRT(BF10/BH4)</code></td></tr>
+</table></div>
+
+<h2>AI 對話紀錄</h2>
+<p>我使用 Claude 協助撰寫模擬程式、Excel 公式與本頁版面，並請它提供寫作提示、檢查觀念，以及把我口述的任務 B 報告內容整理成文字。</p>
+<p><a href="https://claude.ai/share/a7f1131e-7bcc-4125-9cca-91b5851dadf3">任務 A 的 Claude 對話紀錄</a></p>
+<p><a href="https://claude.ai/share/82fd08f7-67e6-4a59-a96c-0e62d9f4eed3">任務 B 的 Claude 對話紀錄（文字整理版）</a></p>
+
+<h2>程式碼與相關檔案</h2>
+<p>以下為任務 A 的檔案；任務 B 的公式列在上方報告之後。</p>
+<ul>
+<li><a href="clt_simulation.py">clt_simulation.py</a>：模擬與畫圖的程式碼</li>
+<li><a href="rolls_n1.csv">rolls_n1.csv</a>、<a href="rolls_n5.csv">rolls_n5.csv</a>、<a href="rolls_n30.csv">rolls_n30.csv</a>：每次擲出的點數與每組平均</li>
+<li><a href="summary.csv">summary.csv</a>：結果摘要</li>
+</ul>
+<p>重做方式：安裝 NumPy 和 Matplotlib，執行 <code>python clt_simulation.py</code>，就會重新產生所有資料和圖表。</p>
+
+</body>
+</html>
